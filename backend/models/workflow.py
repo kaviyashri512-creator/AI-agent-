@@ -3,9 +3,9 @@ from extensions import db
 class Workflow(db.Model):
     __tablename__='workflows'
     id=db.Column(db.Integer,primary_key=True); title=db.Column(db.String(200)); description=db.Column(db.Text,default='')
-    structure=db.Column(db.Text,default=''); instructions=db.Column(db.Text,default=''); langflow_flow_id=db.Column(db.String(200),default='')
+    structure=db.Column(db.Text,default=''); instructions=db.Column(db.Text,default=''); n8n_webhook_path=db.Column(db.String(200),default='')
     lesson_id=db.Column(db.Integer,db.ForeignKey('lessons.id'),nullable=True)
-    def to_dict(self): return {'id':self.id,'title':self.title,'description':self.description,'structure':self.structure,'instructions':self.instructions,'langflow_flow_id':self.langflow_flow_id,'lesson_id':self.lesson_id}
+    def to_dict(self): return {'id':self.id,'title':self.title,'description':self.description,'structure':self.structure,'instructions':self.instructions,'n8n_webhook_path':self.n8n_webhook_path,'lesson_id':self.lesson_id}
 class WorkflowRun(db.Model):
     __tablename__='workflow_runs'
     id=db.Column(db.Integer,primary_key=True); user_id=db.Column(db.Integer,db.ForeignKey('users.id')); workflow_id=db.Column(db.Integer,db.ForeignKey('workflows.id'),nullable=True)

@@ -2,4 +2,4 @@ Flask>=3.0
 Flask-Login>=0.6
 Flask-SQLAlchemy>=3.1
 Werkzeug>=3.0
-# Langflow is installed separately (see README): pip install langflow
+# n8n is installed separately (see README): npm install -g n8n

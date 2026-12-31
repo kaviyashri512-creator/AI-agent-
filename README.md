@@ -1,13 +1,13 @@
 # AI AGENT ACADEMY — Fully Integrated AI Agent Learning Platform
 
 A web-based learning platform where students learn AI Agent development through theory and
-hands-on practicals, with **Langflow** integrated as the visual AI workflow engine.
-Students register, follow a 10-module course, build workflows in the embedded Langflow lab,
+hands-on practicals, with **n8n** integrated as the visual AI workflow engine.
+Students register, follow a 10-module course, build workflows in the embedded n8n lab,
 execute them through the platform, submit assignments, take quizzes, track progress and
 earn a printable certificate.
 
 **Stack:** HTML5 · CSS3 · Vanilla JavaScript · Python · Flask · Flask-Login ·
-Flask-SQLAlchemy · SQLite · Langflow API. **No Docker. No React/Angular/Vue.**
+Flask-SQLAlchemy · SQLite · n8n API. **No Docker. No React/Angular/Vue.**
 
 ## Demo accounts (seeded automatically)
 
@@ -30,10 +30,10 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Install Langflow separately (its own environment is recommended because it is large):
+Install n8n separately with Node.js 18+ (or use your existing self-hosted n8n):
 
 ```bat
-pip install langflow
+npm install -g n8n
 ```
 
 Set environment variables (optional; defaults shown). Copy `.env.example` values into
@@ -41,18 +41,19 @@ your terminal or system environment:
 
 ```bat
 set SECRET_KEY=change-me-to-a-long-random-string
-set LANGFLOW_URL=http://localhost:7860
-set LANGFLOW_API_KEY=your_api_key
+set N8N_URL=http://localhost:5678
+set N8N_API_KEY=
+set N8N_WEBHOOK_BASE_URL=
 ```
 
 ## Running (two independent processes)
 
-Terminal 1 — Langflow:
+Terminal 1 — n8n:
 
 ```bat
-langflow run
+n8n start
 ```
-Langflow: http://localhost:7860
+n8n: http://localhost:5678
 
 Terminal 2 — Learning platform:
 
@@ -62,24 +63,25 @@ python backend\app.py
 ```
 Learning platform: http://localhost:5000
 
-Flask and Langflow are **two independent processes**. The platform works for lessons,
-quizzes and progress even if Langflow is stopped; the lab shows a clear error and the
-editor frame stays blank until Langflow is running.
+Flask and n8n are **two independent processes**. The platform works for lessons,
+quizzes and progress even if n8n is stopped; the lab shows a clear error and the
+editor frame stays blank until n8n is running.
 
-## How the Langflow integration works
+## How the n8n integration works
 
-- The Practical Lab embeds the real Langflow visual editor in an iframe pointing at
-  `LANGFLOW_URL` (default `http://localhost:7860`).
-- **Embedding limitation:** depending on Langflow version, auth settings and browser
+- The Practical Lab embeds the real n8n visual editor in an iframe pointing at
+  `N8N_URL` (default `http://localhost:5678`).
+- **Embedding limitation:** depending on n8n version, auth settings and browser
   security headers, the editor may refuse to render inside an iframe. The lab therefore
-  also provides an "Open Langflow in a new tab" fallback and explains the configuration.
+  also provides an "Open n8n in a new tab" fallback and explains the configuration.
   It never substitutes a fake editor or chat widget for the visual builder.
-- Execution: Browser → Flask `POST /api/workflows/execute` → Langflow
-  `POST /api/v1/run/{flow_id}` with header `x-api-key: LANGFLOW_API_KEY`.
-  API keys stay on the backend and are never sent to frontend JavaScript.
-- Copy a flow ID from Langflow (API access panel of your saved flow), paste it into the
+- Execution: Browser → Flask `POST /api/workflows/execute` → n8n
+  `POST {N8N_URL}/webhook/{path}` with JSON `{message, chatInput}`. The workflow
+  must be Active and end with Respond to Webhook returning `{"output": "..."}`.
+  `N8N_API_KEY` (optional REST API key) stays on the backend, never in frontend JS.
+- Enter the webhook path (e.g. `academy-chatbot`) or full webhook URL in the
   lab, enter a message, and execute. Runs are stored in `workflow_runs`.
-- Export sample flows into `langflow/flows/`.
+- Sample workflows are in `n8n/workflows/` (import via n8n → Workflows → Import from File).
 
 ## Features
 
@@ -88,7 +90,7 @@ editor frame stays blank until Langflow is running.
 - DB-backed student dashboard: progress, lessons, quiz scores, assignments, runs.
 - 10 modules, each with theory, practical explanation, real-world example, activity,
   practical task and knowledge-check quiz; lesson navigation + Mark as Completed.
-- Integrated Langflow practical lab with 4 guided practicals (chatbot, summarisation,
+- Integrated n8n practical lab with 4 guided practicals (chatbot, summarisation,
   QA agent, RAG document QA), execution output, submission and run history.
 - Assignments with evidence submission, status, marks/feedback (admin grading API).
 - DB-backed quizzes with automatic scoring and history.
@@ -104,11 +106,11 @@ ai-agent-academy/
   frontend/            HTML pages, css/, js/, assets/
   backend/             app.py, config.py, extensions.py, content.py (seed content)
     routes/            auth, course, lesson, workflow, assignment, quiz, progress, admin
-    services/          langflow, course, workflow, progress, seed
+    services/          n8n, course, workflow, progress, seed
     models/            user, course, module, lesson, workflow, assignment,
                        submission, quiz, progress (+ enrollments, certificates)
     utils/             security, helpers
-  langflow/            README + flows/
+  n8n/             README + workflows/
   database/            schema.sql, seed_data.py
   instance/            academy.db (generated automatically)
   requirements.txt  .env.example  .gitignore  README.md
@@ -123,5 +125,7 @@ certificates. Created and seeded automatically on first run
 
 ## Notes
 
-- Keep `LANGFLOW_API_KEY` and `SECRET_KEY` out of Git; use environment variables.
+- Keep `N8N_API_KEY` and `SECRET_KEY` out of Git; use environment variables.
+- Deployed (e.g. Vercel): set `N8N_URL` to a publicly reachable HTTPS n8n address;
+  `localhost:5678` only works when Flask and n8n run on the same machine.
 - For production, use a real secret key, HTTPS, and a production WSGI server.

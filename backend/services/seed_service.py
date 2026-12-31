@@ -8,7 +8,7 @@ def seed():
     admin = User(name="Academy Admin", email="admin@academy.local", role="admin"); admin.set_password("admin123")
     demo = User(name="Demo Student", email="student@academy.local", role="student"); demo.set_password("student123")
     db.session.add_all([admin, demo]); db.session.flush()
-    course = Course(title="AI Agent Development", description="Learn AI agents through theory and hands-on Langflow practicals.", level="Beginner to Intermediate")
+    course = Course(title="AI Agent Development", description="Learn AI agents through theory and hands-on n8n practicals.", level="Beginner to Intermediate")
     db.session.add(course); db.session.flush()
     db.session.add(Enrollment(user_id=demo.id, course_id=course.id))
     lessons = []
