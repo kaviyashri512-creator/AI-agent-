@@ -1,2 +1,0 @@
-# Install Langflow in a separate terminal/environment (heavy dependency)
-langflow
