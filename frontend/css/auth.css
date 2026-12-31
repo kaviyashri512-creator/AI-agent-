@@ -1,0 +1,20 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#F7F8FC;color:#25263A}
+a{color:#5B4BDB;text-decoration:none}.btn{display:inline-block;background:#5B4BDB;color:#fff;border:0;padding:11px 20px;border-radius:10px;font-weight:700;cursor:pointer}
+.btn.alt{background:#16B8A6}.btn.ghost{background:#fff;color:#5B4BDB;border:1px solid #5B4BDB}
+.card{background:#FFFFFF;border-radius:16px;padding:22px;box-shadow:0 4px 20px rgba(23,26,43,.07);margin-bottom:18px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d8dae6;border-radius:10px;margin:6px 0 14px;font:inherit}
+label{font-weight:600;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.top{background:#171A2B;color:#fff;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-weight:900;font-size:20px}.logo span{color:#16B8A6}.top nav a{color:#fff;margin-left:18px}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px}.hero{padding:64px 20px;text-align:center}
+.hero h1{font-size:44px;margin:10px 0}.muted{color:#666a85}.bar{background:#e6e7f2;border-radius:99px;height:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#5B4BDB,#16B8A6)}
+.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.side{background:#171A2B;color:#fff;padding:24px}
+.side a{display:block;color:#dfe1f5;padding:10px 0}.side a:hover{color:#16B8A6}.main{padding:28px}
+.badge{background:#e9e7ff;color:#5B4BDB;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.err{background:#ffe8e8;color:#a11;padding:12px;border-radius:10px}.ok{background:#e2f7f3;color:#06705f;padding:12px;border-radius:10px}
+pre{white-space:pre-wrap;background:#171A2B;color:#e8e9ff;padding:16px;border-radius:12px;overflow:auto}
+footer{background:#171A2B;color:#cfd2ea;padding:28px;text-align:center}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.hero h1{font-size:32px}}
+
+/* auth.css page tweaks */

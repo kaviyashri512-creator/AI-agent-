@@ -1,0 +1,6 @@
+let moduleId=new URLSearchParams(location.search).get('module')||1;
+(async()=>{const r=await api('/api/modules/'+moduleId+'/quiz');document.getElementById('quiz').innerHTML='<h1>Module '+moduleId+' Quiz</h1>'+r.data.questions.map((q,i)=>'<div class="card"><p><b>'+(i+1)+'. '+esc(q.question)+'</b> <span class="badge">'+esc(q.difficulty)+'</span></p>'+q.options.map((o,j)=>'<label style="display:block;font-weight:400"><input type="radio" name="q'+q.id+'" value="'+j+'" style="width:auto"> '+esc(o)+'</label>').join('')+'</div>').join('')+'<button class="btn" onclick="submitQuiz()">Submit Quiz</button><div id="result"></div>';
+const h=await api('/api/quiz/history');document.getElementById('history').innerHTML=h.data.results.length?h.data.results.map(x=>'<p>Module '+x.module_id+': '+x.score+'%</p>').join(''):'<p class="muted">No attempts yet.</p>'})();
+async function submitQuiz(){const answers={};document.querySelectorAll('input[type=radio]:checked').forEach(x=>answers[x.name.slice(1)]=x.value);
+const r=await api('/api/quiz/'+moduleId+'/submit',{method:'POST',body:JSON.stringify({answers})});
+document.getElementById('result').innerHTML='<div class="ok">Score: '+r.data.score+'% ('+r.data.correct+'/'+r.data.total+')</div>'}

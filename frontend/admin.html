@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · AI Agent Academy</title><link rel="stylesheet" href="css/dashboard.css"></head><body>
+<div class="layout"><aside class="side"><div class="logo">🤖 AI AGENT <span>ACADEMY</span></div><br>
+<a href="dashboard.html">Dashboard</a><a href="courses.html">Courses</a><a href="practical-lab.html">Lab</a><a href="#" onclick="logout()">Logout</a></aside>
+<main class="main"><h1>Admin Panel</h1><div id="msg"></div><div class="grid" id="stats"></div>
+<div class="card"><h3>Manage content (CRUD via API)</h3>
+<label>Resource</label><select id="kind"><option>courses</option><option>modules</option><option>lessons</option><option>assignments</option><option>quiz_questions</option></select>
+<button class="btn ghost" onclick="loadItems()">Load items</button>
+<div id="items"></div>
+<h4>Add item (JSON fields)</h4><textarea id="payload" rows="4">{"title":"New item","description":"..."}</textarea>
+<button class="btn" onclick="addItem()">Add</button>
+<p class="muted">Edit/delete: use PUT/DELETE /api/admin/{resource}/{id} (admin only). Grade submissions: PUT /api/admin/submissions/{id}/grade with {"marks":90,"feedback":"Good"}.</p></div>
+<div class="card"><h3>Students</h3><div id="users"></div></div>
+</main></div>
+<script src="js/main.js"></script><script>
+async function loadStats(){const r=await api('/api/admin/stats');if(!r.ok){document.getElementById('msg').innerHTML='<div class="err">Admin access required. Login as admin@academy.local</div>';return}
+const d=r.data;document.getElementById('stats').innerHTML=[['Students',d.students],['Courses',d.courses],['Modules',d.modules],['Lessons',d.lessons],['Assignments',d.assignments],['Submissions',d.submissions],['Workflow runs',d.workflow_runs]].map(x=>'<div class="card"><div class="muted">'+x[0]+'</div><h2>'+x[1]+'</h2></div>').join('');
+document.getElementById('users').innerHTML=d.users.map(u=>'<p>'+esc(u.name)+' · '+esc(u.email)+' · '+esc(u.role)+'</p>').join('')}
+async function loadItems(){const k=document.getElementById('kind').value;const r=await api('/api/admin/'+k);
+document.getElementById('items').innerHTML=r.data.items.map(i=>'<p>#'+i.id+' '+esc(i.title||i.question||'')+' <button onclick="delItem(\''+k+'\','+i.id+')">Delete</button></p>').join('')}
+async function addItem(){const k=document.getElementById('kind').value;let body;try{body=JSON.parse(document.getElementById('payload').value)}catch(e){alert('Invalid JSON');return}
+const r=await api('/api/admin/'+k,{method:'POST',body:JSON.stringify(body)});alert(r.ok?'Added.':'Failed');loadItems();loadStats()}
+async function delItem(k,id){if(!confirm('Delete item '+id+'?'))return;await api('/api/admin/'+k+'/'+id,{method:'DELETE'});loadItems();loadStats()}
+loadStats();
+</script></body></html>

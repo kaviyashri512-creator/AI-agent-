@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate · AI Agent Academy</title><link rel="stylesheet" href="css/style.css"></head><body><div class="layout"><aside class="side"><div class="logo">🤖 AI AGENT <span>ACADEMY</span></div><br>
+<a href="dashboard.html">Dashboard</a><a href="courses.html">My Course</a><a href="practical-lab.html">Langflow Lab</a>
+<a href="assignments.html">Assignments</a><a href="quiz.html">Quizzes</a><a href="certificate.html">Certificate</a>
+<a href="profile.html">Profile</a><a href="admin.html">Admin</a><a href="#" onclick="logout()">Logout</a></aside><main class="main"><div class="card" id="cert" style="text-align:center;padding:48px">Loading…</div>
+<button class="btn" onclick="window.print()">Print Certificate</button></main></div>
+<script>api('/api/certificate').then(r=>{const d=r.data;document.getElementById('cert').innerHTML=d.certificate?
+'<div class="logo">🤖 AI AGENT <span>ACADEMY</span></div><h1>Certificate of Completion</h1><p>This certifies that</p><h2>'+esc(d.user.name)+'</h2><p>completed</p><h3>'+esc(d.course)+'</h3><p>Date: '+esc(d.certificate.issued_on)+'</p><p>Certificate ID: <b>'+esc(d.certificate.certificate_uid)+'</b></p>':
+'<h1>Certificate not yet earned</h1><p>'+esc(d.requirements)+'</p><p>Lessons: '+d.progress.lessons_completed+'/'+d.progress.lessons_total+' · Assignments submitted: '+d.progress.submissions+' · Quiz average: '+d.progress.quiz_average+'%</p>'})</script>
+<script src="js/main.js"></script></body></html>

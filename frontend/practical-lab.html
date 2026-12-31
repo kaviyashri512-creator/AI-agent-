@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practical Lab · AI Agent Academy</title><link rel="stylesheet" href="css/lab.css"></head><body>
+<div class="layout">
+<aside class="side"><div class="logo">🤖 AI AGENT <span>ACADEMY</span></div><br>
+<a href="dashboard.html">Dashboard</a><a href="courses.html">My Course</a><a href="practical-lab.html">Langflow Lab</a>
+<a href="assignments.html">Assignments</a><a href="quiz.html">Quizzes</a><a href="certificate.html">Certificate</a>
+<a href="#" onclick="logout()">Logout</a>
+<hr><p><b>Current course:</b> AI Agent Development</p><p><b>Current practical:</b> <span id="currentPractical">Choose a practical below</span></p>
+<p>Objectives: build the expected node structure, configure nodes, execute, inspect output, submit evidence.</p></aside>
+<main class="main">
+<h1>Integrated Langflow Practical Lab</h1>
+<div id="health"></div>
+<div class="card"><h3>Langflow visual editor (embedded)</h3>
+<p class="muted">Editor address: <span id="lfUrl"></span> · <a id="lfOpen" target="_blank" rel="noopener">Open Langflow in a new tab (fallback)</a></p>
+<iframe id="lfFrame" title="Langflow visual editor" style="width:100%;height:640px;border:1px solid #d8dae6;border-radius:12px;background:#fff"></iframe>
+<p class="muted"><b>Embedding note:</b> This frame loads the real Langflow editor from your local Langflow service. If it stays blank, Langflow is not running, or its security headers/auth block embedding in an iframe. That is a Langflow/browser restriction, not a fake editor: start <code>langflow run</code>, log in to Langflow in the new-tab fallback if prompted, and check Langflow embedding/auth settings for your version. Execution below still goes securely browser → Flask → Langflow API.</p></div>
+
+<div class="card"><h3>Execute workflow</h3>
+<input type="hidden" id="workflowId">
+<label>Langflow flow ID (copy from Langflow → API access for your saved flow)</label>
+<input id="flowId" placeholder="e.g. 1234abcd-...">
+<label>Input message</label><textarea id="message" placeholder="Hello, explain AI agents in one line."></textarea>
+<button class="btn" onclick="executeFlow()">Execute via Flask → Langflow</button>
+<button class="btn alt" onclick="submitPractical()">Submit Practical</button>
+<h4>Execution output</h4><pre id="output">No execution yet.</pre></div>
+
+<h2>Guided practicals</h2><div id="practicals"></div>
+<div class="card"><h3>Execution history</h3><div id="runs"></div></div>
+</main></div>
+<script src="js/main.js"></script><script src="js/lab.js"></script></body></html>
