@@ -1,9 +1,8 @@
 # Render Blueprint: n8n for AI Agent Academy
 # Deploy: Render Dashboard -> New -> Blueprint -> select this repo.
-# NOTE: Render looks for render.yaml at the repository ROOT by default.
-# If you deploy from this repo, copy this file to the repo root as
-# render.yaml, or set the Blueprint path to n8n/hosting/render.yaml
-# when Render asks. See HOSTING.md.
+# This file also lives at the repository ROOT as render.yaml (Render default).
+# Keep both copies in sync if you edit one.
+# See n8n/hosting/HOSTING.md.
 services:
   - type: web
     name: ai-agent-academy-n8n

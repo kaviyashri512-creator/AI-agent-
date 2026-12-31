@@ -26,7 +26,7 @@ HTTPS address, then set that address as `N8N_URL` in Vercel.
 
 ---
 
-## Option A: Railway (recommended, cheapest)
+## Alternative: Railway (cheapest, ~$5/mo)
 
 1. Sign in at railway.com (GitHub login works). New Project ->
    **Deploy from GitHub repo** -> select `AI-agent-`.
@@ -62,13 +62,12 @@ HTTPS address, then set that address as `N8N_URL` in Vercel.
 6. (Optional, only if not using Postgres) add a Volume mounted at
    `/home/node/.n8n` so SQLite data survives redeploys.
 
-## Option B: Render (Blueprint)
+## Primary: Render (Blueprint) — chosen path
 
 1. Sign in at render.com. **New -> Blueprint**, connect GitHub, select
    the `AI-agent-` repo.
-2. Render reads `render.yaml`. It expects it at the repo root: either
-   copy `n8n/hosting/render.yaml` to the root as `render.yaml` first, or
-   point the Blueprint path to `n8n/hosting/render.yaml` if asked.
+2. Render reads `render.yaml` at the repository root (already there;
+   a copy is kept in this folder). No path changes needed.
 3. Apply. Render creates the n8n web service (official Docker image,
    Starter plan, Singapore region) + a Postgres database, wires the
    `DB_POSTGRESDB_*` variables, and generates `N8N_ENCRYPTION_KEY`.
