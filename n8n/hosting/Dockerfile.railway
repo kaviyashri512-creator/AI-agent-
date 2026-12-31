@@ -1,0 +1,5 @@
+# Railway runs this image for the n8n service.
+# (The Academy itself does not use Docker; this is only for hosted n8n.)
+FROM docker.io/n8nio/n8n:latest
+EXPOSE 5678
+CMD ["n8n", "start"]

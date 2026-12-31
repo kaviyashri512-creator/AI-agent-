@@ -1,0 +1,67 @@
+# Render Blueprint: n8n for AI Agent Academy
+# Deploy: Render Dashboard -> New -> Blueprint -> select this repo.
+# NOTE: Render looks for render.yaml at the repository ROOT by default.
+# If you deploy from this repo, copy this file to the repo root as
+# render.yaml, or set the Blueprint path to n8n/hosting/render.yaml
+# when Render asks. See HOSTING.md.
+services:
+  - type: web
+    name: ai-agent-academy-n8n
+    runtime: image
+    image:
+      url: docker.io/n8nio/n8n:latest
+    plan: starter
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - key: N8N_PORT
+        value: "5678"
+      - key: N8N_PROTOCOL
+        value: https
+      # After first deploy, set these two to your service URL, e.g.
+      # N8N_HOST=ai-agent-academy-n8n.onrender.com
+      # WEBHOOK_URL=https://ai-agent-academy-n8n.onrender.com/
+      # then redeploy so webhook URLs are correct.
+      - key: N8N_HOST
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      # Generated once by Render; keep it FIXED forever or stored
+      # credentials in n8n become unreadable.
+      - key: N8N_ENCRYPTION_KEY
+        generateValue: true
+      - key: GENERIC_TIMEZONE
+        value: Asia/Kolkata
+      - key: EXECUTIONS_MODE
+        value: regular
+      - key: N8N_DIAGNOSTICS_ENABLED
+        value: "false"
+      - key: DB_TYPE
+        value: postgresdb
+      - key: DB_POSTGRESDB_HOST
+        fromDatabase:
+          name: ai-agent-academy-n8n-db
+          property: host
+      - key: DB_POSTGRESDB_PORT
+        fromDatabase:
+          name: ai-agent-academy-n8n-db
+          property: port
+      - key: DB_POSTGRESDB_DATABASE
+        fromDatabase:
+          name: ai-agent-academy-n8n-db
+          property: database
+      - key: DB_POSTGRESDB_USER
+        fromDatabase:
+          name: ai-agent-academy-n8n-db
+          property: user
+      - key: DB_POSTGRESDB_PASSWORD
+        fromDatabase:
+          name: ai-agent-academy-n8n-db
+          property: password
+
+databases:
+  - name: ai-agent-academy-n8n-db
+    plan: basic-256mb
+    region: singapore
+    databaseName: n8n
+    user: n8n

@@ -36,3 +36,11 @@ nodes inside n8n, save, activate the workflow, then enter its webhook path
 
 n8n itself is installed as an npm package / self-hosted service, not vendored
 into this repository.
+
+## Hosting n8n online (for the Vercel deployment)
+
+Vercel cannot reach `localhost:5678`. One-click hosting files and a
+step-by-step guide for **Railway** and **Render** are in
+[`hosting/HOSTING.md`](hosting/HOSTING.md) (`render.yaml`,
+`railway.json`, `Dockerfile.railway`). After deploying, set the public
+HTTPS address as `N8N_URL` in Vercel and redeploy the Academy.
