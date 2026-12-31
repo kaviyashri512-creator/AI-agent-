@@ -17,3 +17,16 @@ Execution flow: Browser -> Flask `POST /api/workflows/execute` -> Langflow
 `POST /api/v1/run/{flow_id}` with `x-api-key: LANGFLOW_API_KEY` (server-side only).
 Copy a flow ID from Langflow's API access panel for your saved flow and paste it in the lab.
 Store exported sample flows in `langflow/flows/`.
+
+## Sample flows in this repo
+
+- `flows/01-basic-chatbot.json`
+- `flows/02-text-summarisation.json`
+- `flows/03-question-answering.json`
+- `flows/04-document-rag.json`
+
+Import a sample flow into your local Langflow, connect your LLM provider inside
+Langflow (keys stay in Langflow/Flask env, never in frontend), save it, and paste
+its flow ID into the Practical Lab. Langflow itself is pulled as a Python package
+(`pip install langflow` or `pip install -r requirements-langflow.txt`), not vendored
+into this repository.

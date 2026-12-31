@@ -1,0 +1,38 @@
+{
+  "name": "Basic AI Chatbot",
+  "description": "AI Agent Academy sample Langflow workflow. Import into Langflow, connect your LLM provider/API key inside Langflow, save, then copy the flow ID into the Practical Lab.",
+  "nodes": [
+    {
+      "id": "node-1",
+      "type": "Chat Input"
+    },
+    {
+      "id": "node-2",
+      "type": "Prompt Template"
+    },
+    {
+      "id": "node-3",
+      "type": "Language Model"
+    },
+    {
+      "id": "node-4",
+      "type": "Chat Output"
+    }
+  ],
+  "edges": [
+    {
+      "source": "node-1",
+      "target": "node-2"
+    },
+    {
+      "source": "node-2",
+      "target": "node-3"
+    },
+    {
+      "source": "node-3",
+      "target": "node-4"
+    }
+  ],
+  "prompt_template": "You are a helpful assistant. Answer clearly: {input}",
+  "academy_practical": "01-basic-chatbot.json"
+}
